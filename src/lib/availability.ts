@@ -42,11 +42,11 @@ export function checkAvailability(
     };
   }
 
-  // AC2 — max 120 minutes
+// AC2 — max 120 minutes
   if (end - start > 120) {
     return {
       decision: 'unavailable',
-      reason: 'Bookings may not exceed 120 minutes. Shorten the interval and try again.',
+      reason: `Booking duration is ${end - start} minutes. Maximum allowed duration is 120 minutes. Please shorten your interval.`,
       startTime: formatTime(start),
       endTime: formatTime(end),
     };
