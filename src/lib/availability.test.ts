@@ -94,8 +94,16 @@ describe('checkAvailability', () => {
   });
 
   it('T18 (Regression): correctly handles interval ending exactly at midnight (1440 minutes)', () => {
-  const result = checkAvailability(baseRoom, 1320, 1440, 540);
-  expect(result.decision).toBe('available');
-  expect(result.reason).not.toContain('12:00 PM');
-});
+    const result = checkAvailability(baseRoom, 1320, 1440, 540);
+    expect(result.decision).toBe('available');
+    expect(result.reason).not.toContain('12:00 PM');
+  });
+
+  it('T19 (Regression - Issue #2): rejects 121-minute duration with exact feedback message (AC2, AC6)', () => {
+    const result = checkAvailability(baseRoom, 720, 841, 540);
+    expect(result.decision).toBe('unavailable');
+    expect(result.reason).toBe(
+      'Booking duration is 121 minutes. Maximum allowed duration is 120 minutes. Please shorten your interval.'
+    );
+  });
 });
